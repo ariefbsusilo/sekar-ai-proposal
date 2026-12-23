@@ -26,18 +26,18 @@ export async function setupQrRetailScene({ scene, camera, controls }) {
   controls.minDistance = 2.6
   controls.maxDistance = 10.5
 
-  // Airy Daylight Studio 3-Point Lighting
-  const hemi = new THREE.HemisphereLight('#FFFFFF', '#DCE4F0', 1.35)
+  // Airy balanced studio 3-Point Lighting
+  const hemi = new THREE.HemisphereLight('#F4F7FC', '#CFD8E6', 0.85)
   scene.add(hemi)
 
-  const sunKey = new THREE.DirectionalLight('#FFFBF2', 2.4)
+  const sunKey = new THREE.DirectionalLight('#FFF7EA', 1.85)
   sunKey.position.set(5.5, 7.5, 4.5)
   sunKey.castShadow = true
   sunKey.shadow.mapSize.set(1024, 1024)
   sunKey.shadow.bias = -0.0004
   scene.add(sunKey)
 
-  const coolFill = new THREE.DirectionalLight('#D6E6FF', 1.1)
+  const coolFill = new THREE.DirectionalLight('#C8DDFF', 0.72)
   coolFill.position.set(-5.0, 4.0, -3.0)
   scene.add(coolFill)
 

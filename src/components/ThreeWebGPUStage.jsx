@@ -58,7 +58,7 @@ export function ThreeWebGPUStage({
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
         renderer.setSize(width, height)
         renderer.toneMapping = THREE.ACESFilmicToneMapping
-        renderer.toneMappingExposure = 1.08
+        renderer.toneMappingExposure = 0.84
         renderer.shadowMap.enabled = true
         renderer.shadowMap.type = THREE.PCFShadowMap
 
