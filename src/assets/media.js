@@ -17,3 +17,21 @@ export const LIGHT_MEDIA = {
   arcadeCrowd: arcadeCrowdImg,
   storeQrTag: storeQrTagImg,
 }
+
+export const DEMO_VIDEOS = {
+  ambassadorNfc: {
+    src: './videos/demo-ambassador-nfc.mp4',
+    poster: ambassadorNfcImg,
+    downloadName: 'SEKAR-AI-Demo-Mobile-Ambassador-NFC.mp4',
+  },
+  qrToko: {
+    src: './videos/demo-qr-toko.mp4',
+    poster: storeQrTagImg,
+    downloadName: 'SEKAR-AI-Demo-QR-Tag-Toko-Hangtag.mp4',
+  },
+  kiosk55: {
+    src: './videos/demo-kiosk-55.mp4',
+    poster: boothKioskImg,
+    downloadName: 'SEKAR-AI-Demo-Touchscreen-Kiosk-55.mp4',
+  },
+}

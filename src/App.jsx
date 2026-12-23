@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { BreathingBackdrop } from './components/BreathingBackdrop'
 import { MinimalDeckHud } from './components/MinimalDeckHud'
 import { SLIDES_CONFIG } from './data/proposalData'
 import { Slide1Cover } from './slides/Slide1Cover'
@@ -13,13 +12,8 @@ import { Slide6Infrastructure } from './slides/Slide6Infrastructure'
 import { Slide7Budget } from './slides/Slide7Budget'
 import { Slide8TimelineClosing } from './slides/Slide8TimelineClosing'
 import { SlideQrStorePrototype } from './slides/SlideQrStorePrototype'
-import { slideDeckVariants } from './utils/motion'
+import { getSlideTransition } from './utils/motion'
 
-/**
- * Flattened deterministic Linear Step Progression timeline (10 Slides · 21 Beats).
- * Pressing Next advances sub-steps inside a slide seamlessly and moves
- * automatically to the next slide; pressing Prev reverses identically.
- */
 const LINEAR_TIMELINE = SLIDES_CONFIG.flatMap((slide) =>
   Array.from({ length: slide.steps }, (_, step) => ({
     slide: slide.id,
@@ -32,10 +26,13 @@ const TOTAL_BEATS = LINEAR_TIMELINE.length
 export default function App() {
   const [globalIdx, setGlobalIdx] = useState(0)
   const [direction, setDirection] = useState(1)
+  const [isFullscreen, setIsFullscreen] = useState(false)
+  const touchStartX = useRef(null)
 
   const current = LINEAR_TIMELINE[globalIdx]
   const currentSlide = current.slide
   const currentStep = current.step
+  const isDark = Boolean(SLIDES_CONFIG[currentSlide]?.dark)
   const globalProgressPct = ((globalIdx + 1) / TOTAL_BEATS) * 100
 
   const stepNext = useCallback(() => {
@@ -48,12 +45,32 @@ export default function App() {
     setGlobalIdx((prev) => Math.max(0, prev - 1))
   }, [])
 
+  const jumpToSlideStep = useCallback((slideId, stepIdx) => {
+    const targetIdx = LINEAR_TIMELINE.findIndex(
+      (b) => b.slide === slideId && b.step === stepIdx
+    )
+    if (targetIdx === -1) return
+    setDirection(targetIdx >= globalIdx ? 1 : -1)
+    setGlobalIdx(targetIdx)
+  }, [globalIdx])
+
+  const restart = useCallback(() => {
+    setDirection(-1)
+    setGlobalIdx(0)
+  }, [])
+
   const toggleFullscreen = useCallback(() => {
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen?.().catch(() => {})
     } else {
       document.exitFullscreen?.().catch(() => {})
     }
+  }, [])
+
+  useEffect(() => {
+    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', onFsChange)
+    return () => document.removeEventListener('fullscreenchange', onFsChange)
   }, [])
 
   useEffect(() => {
@@ -75,8 +92,7 @@ export default function App() {
         stepPrev()
       } else if (e.key === 'Home') {
         e.preventDefault()
-        setDirection(-1)
-        setGlobalIdx(0)
+        restart()
       } else if (e.key === 'f' || e.key === 'F') {
         e.preventDefault()
         toggleFullscreen()
@@ -85,14 +101,33 @@ export default function App() {
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [stepNext, stepPrev, toggleFullscreen])
+  }, [stepNext, stepPrev, restart, toggleFullscreen])
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX
+  }
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current == null) return
+    const dx = e.changedTouches[0].clientX - touchStartX.current
+    touchStartX.current = null
+    if (dx < -48) stepNext()
+    if (dx > 48) stepPrev()
+  }
+
+  const transition = getSlideTransition(currentSlide, direction)
 
   const renderSlide = () => {
     switch (currentSlide) {
       case 0:
-        return <Slide1Cover />
+        return <Slide1Cover onStart={stepNext} />
       case 1:
-        return <Slide2ActivationOverview step={currentStep} />
+        return (
+          <Slide2ActivationOverview
+            step={currentStep}
+            onSelectStep={(s) => jumpToSlideStep(1, s)}
+          />
+        )
       case 2:
         return <Slide4NfcPrototype />
       case 3:
@@ -102,38 +137,57 @@ export default function App() {
       case 5:
         return <Slide5DataFlow />
       case 6:
-        return <Slide6Infrastructure step={currentStep} />
+        return (
+          <Slide6Infrastructure
+            step={currentStep}
+            onSelectStep={(s) => jumpToSlideStep(6, s)}
+          />
+        )
       case 7:
-        return <Slide2BigConcept step={currentStep} />
+        return (
+          <Slide2BigConcept
+            step={currentStep}
+            onSelectStep={(s) => jumpToSlideStep(7, s)}
+          />
+        )
       case 8:
         return <Slide7Budget step={currentStep} />
       case 9:
-        return <Slide8TimelineClosing step={currentStep} />
+        return <Slide8TimelineClosing step={currentStep} onRestart={restart} />
       default:
-        return <Slide1Cover />
+        return <Slide1Cover onStart={stepNext} />
     }
   }
 
   return (
-    <div className="relative h-dvh w-screen overflow-hidden bg-[#FBFBFD] text-[#111317] select-none">
-      <BreathingBackdrop currentSlide={currentSlide} />
-
+    <div
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className={`relative h-dvh w-screen overflow-hidden select-none transition-colors duration-500 ${
+        isDark ? 'bg-[#070A12] text-white' : 'bg-[#F7F8FA] text-[#0B0F17]'
+      }`}
+    >
       <MinimalDeckHud
         currentSlide={currentSlide}
         currentStep={currentStep}
         direction={direction}
         globalProgressPct={globalProgressPct}
+        isDark={isDark}
+        isFullscreen={isFullscreen}
+        onPrev={stepPrev}
+        onNext={stepNext}
+        onToggleFullscreen={toggleFullscreen}
+        canPrev={globalIdx > 0}
+        canNext={globalIdx < TOTAL_BEATS - 1}
       />
 
       <main className="relative z-10 h-full w-full overflow-hidden">
         <AnimatePresence mode="popLayout" initial={false} custom={direction}>
           <motion.div
             key={currentSlide}
-            custom={direction}
-            variants={slideDeckVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
+            initial={transition.initial}
+            animate={transition.animate}
+            exit={transition.exit}
             className="absolute inset-0 h-full w-full will-change-transform"
           >
             {renderSlide()}
