@@ -13,9 +13,9 @@ import { DEMO_VIDEOS, LIGHT_MEDIA } from '../assets/media'
 export const SLIDES_CONFIG = [
   { id: 0, number: '01', section: 'COVER', steps: 1, dark: true },
   { id: 1, number: '02', section: 'EKOSISTEM AKTIVASI', steps: 4, dark: false },
-  { id: 2, number: '03', section: 'VIDEO DEMO · AMBASSADOR NFC', steps: 1, dark: true },
-  { id: 3, number: '04', section: 'VIDEO DEMO · QR TAG TOKO', steps: 1, dark: false },
-  { id: 4, number: '05', section: 'VIDEO DEMO · KIOSK 55"', steps: 1, dark: true },
+  { id: 2, number: '03', section: '3D WEBGPU · AMBASSADOR NFC', steps: 1, dark: true },
+  { id: 3, number: '04', section: '3D WEBGPU · QR TAG TOKO', steps: 1, dark: false },
+  { id: 4, number: '05', section: '3D WEBGPU · KIOSK 55"', steps: 1, dark: true },
   { id: 5, number: '06', section: 'ALUR DATA REAL-TIME', steps: 1, dark: false },
   { id: 6, number: '07', section: 'INFRASTRUKTUR & SETUP', steps: 4, dark: true },
   { id: 7, number: '08', section: 'OPSI PENDEKATAN EVENT', steps: 4, dark: false },

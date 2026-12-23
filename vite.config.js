@@ -6,6 +6,7 @@ export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
   build: {
+    target: 'esnext',
     assetsInlineLimit: 65536,
   },
 })
