@@ -224,10 +224,10 @@ export const INFRASTRUCTURE_DATA = {
       id: 'hardware',
       number: '03',
       tag: 'OPERATIONAL CORE',
-      title: 'Laptop, Tablet & Modem 5G',
+      title: 'Laptop, Tablet & MiFi Portable',
       description:
-        'Laptop pengembangan & kontrol event, tablet pendamping Ambassador di lapangan, serta modem 5G portabel agar koneksi selalu stabil tanpa tergantung Wi-Fi mall.',
-      specs: ['Laptop Operasional', 'Tablet Ambassador', 'Portable 5G Wi-Fi 6'],
+        'Laptop pengembangan & kontrol event (kelas Rp 16–17 jt), tablet pendamping Ambassador di lapangan, serta modem MiFi 4G portabel agar koneksi stabil tanpa tergantung Wi-Fi mall.',
+      specs: ['Laptop Rp 16–17 Jt', 'Tablet Ambassador', 'MiFi 4G Portable'],
       image: LIGHT_MEDIA.ambassadorNfc,
     },
     {
@@ -297,30 +297,77 @@ export const APPROACHING_OPTIONS = {
   ],
 }
 
-/* ---------------- SLIDE 9: ANGGARAN CapEx & OpEx ---------------- */
+/* ---------------- SLIDE 9: ANGGARAN CapEx & OpEx (MINIMALIST LEAN PILOT) ---------------- */
 export const BUDGET_PROPOSAL = {
-  eyebrow: '09 · ESTIMASI BIAYA PENGAJUAN',
+  eyebrow: '09 · ESTIMASI BIAYA PENGAJUAN (OPSI MINIMALIST)',
   title: 'Transparansi',
   accent: 'Investasi & Operasional',
   footnote:
-    '*Estimasi indikatif — dapat disesuaikan dengan spesifikasi vendor & jumlah titik toko mitra pada tahap pilot.',
+    '*Acuan riset pasar Indonesia (Des 2026): Laptop Rp 16–17 jt + opsi hardware & cloud minimalist untuk tahap pilot. Harga dapat berubah sesuai promo vendor.',
   capex: {
     label: 'ONE-TIME SETUP · CapEx',
     title: 'Investasi Awal',
     items: [
-      { id: 'kiosk-screen', name: 'Layar Touchscreen 43"–55" + Standing Bracket', amount: 24500000 },
-      { id: 'laptop-tablet', name: 'Laptop Operasional & Tablet Ambassador', amount: 21500000 },
-      { id: 'nfc-qr-kit', name: 'NFC Ambassador, QR Standee Toko & Hangtag Unit', amount: 3800000 },
-      { id: 'modem-5g', name: 'Modem 5G Portable Independen', amount: 3200000 },
+      {
+        id: 'laptop',
+        name: 'Laptop Operasional',
+        note: 'Rentang Rp 16–17 jt (dev, kontrol event & 3D)',
+        amount: 16500000,
+      },
+      {
+        id: 'kiosk-screen',
+        name: 'Layar Touchscreen 43" + Standing Bracket',
+        note: 'Smart TV 43" + IR touch overlay + stand',
+        amount: 8500000,
+      },
+      {
+        id: 'tablet',
+        name: 'Tablet Ambassador (11" 4/128GB)',
+        note: 'Acuan Redmi Pad 2 garansi resmi',
+        amount: 3100000,
+      },
+      {
+        id: 'nfc-qr-kit',
+        name: 'Kit NFC, QR Standee & Hangtag Unit',
+        note: '10 NFC lanyard, 15 akrilik A6/A5, 50 hangtag',
+        amount: 1050000,
+      },
+      {
+        id: 'modem-mifi',
+        name: 'Modem MiFi 4G Portable',
+        note: 'Acuan Telkomsel Orbit MiFi N1 / N3',
+        amount: 650000,
+      },
     ],
   },
   opex: {
     label: 'MONTHLY · OpEx',
     title: 'Operasional Rutin / Bulan',
     items: [
-      { id: 'ai-wa-api', name: 'Kredit AI Engine API & WhatsApp Gateway', amount: 2250000 },
-      { id: 'cloud-vps', name: 'Cloud VPS Server 24/7 & Tracking QR', amount: 1200000 },
-      { id: 'domain-data', name: 'Domain Resmi, SSL & Kuota 5G Event', amount: 650000 },
+      {
+        id: 'wa-gateway',
+        name: 'WhatsApp Gateway / Meta API',
+        note: '1.000 service msg gratis + kuota e-voucher pilot',
+        amount: 250000,
+      },
+      {
+        id: 'ai-api',
+        name: 'Kredit AI Engine API (Tier Ringan)',
+        note: 'Rekomendasi unit & chat qualification pilot',
+        amount: 150000,
+      },
+      {
+        id: 'domain-data',
+        name: 'Domain .id, SSL & Kuota Data MiFi',
+        note: 'SSL gratis + alokasi domain/bln + data 4G',
+        amount: 140000,
+      },
+      {
+        id: 'cloud-vps',
+        name: 'Cloud VPS 24/7 & Tracking QR',
+        note: 'Acuan Biznet Gio NEO Lite 2 Core / 2 GB',
+        amount: 110000,
+      },
     ],
   },
 }
