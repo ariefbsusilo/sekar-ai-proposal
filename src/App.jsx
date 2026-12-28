@@ -181,18 +181,32 @@ export default function App() {
         canNext={globalIdx < TOTAL_BEATS - 1}
       />
 
-      <main className="relative z-10 h-full w-full overflow-hidden">
+      <main
+        className="relative z-10 h-full w-full overflow-hidden"
+        style={{ perspective: '1450px' }}
+      >
         <AnimatePresence mode="popLayout" initial={false} custom={direction}>
           <motion.div
             key={currentSlide}
             initial={transition.initial}
             animate={transition.animate}
             exit={transition.exit}
+            style={{ transformOrigin: 'center center' }}
             className="absolute inset-0 h-full w-full will-change-transform"
           >
             {renderSlide()}
           </motion.div>
         </AnimatePresence>
+
+        {/* Subtle Architectural Cobalt Seam Sweep during Slide Changes */}
+        <motion.div
+          key={`seam-${currentSlide}-${direction}`}
+          aria-hidden="true"
+          initial={{ scaleX: 0, opacity: 0.85, transformOrigin: direction >= 0 ? 'left' : 'right' }}
+          animate={{ scaleX: [0, 1, 1], opacity: [0.85, 0.45, 0] }}
+          transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+          className="pointer-events-none fixed inset-x-0 top-[55px] z-30 h-[1.5px] bg-gradient-to-r from-transparent via-[#38BDF8] to-transparent"
+        />
       </main>
     </div>
   )

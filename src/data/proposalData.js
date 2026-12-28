@@ -15,8 +15,8 @@ export const SLIDES_CONFIG = [
   { id: 1, number: '02', section: 'EKOSISTEM AKTIVASI', steps: 4, dark: false },
   { id: 2, number: '03', section: '3D WEBGPU · AMBASSADOR NFC', steps: 1, dark: true },
   { id: 3, number: '04', section: '3D WEBGPU · QR TAG TOKO', steps: 1, dark: false },
-  { id: 4, number: '05', section: '3D WEBGPU · KIOSK 55"', steps: 1, dark: true },
-  { id: 5, number: '06', section: 'ALUR DATA REAL-TIME', steps: 1, dark: false },
+  { id: 4, number: '05', section: 'STANDARD KIOSK · SEKAR & CCTV ML', steps: 1, dark: true },
+  { id: 5, number: '06', section: 'ALUR DATA & ML ANALYTICS', steps: 1, dark: false },
   { id: 6, number: '07', section: 'INFRASTRUKTUR & SETUP', steps: 4, dark: true },
   { id: 7, number: '08', section: 'OPSI PENDEKATAN EVENT', steps: 4, dark: false },
   { id: 8, number: '09', section: 'RENCANA ANGGARAN', steps: 2, dark: true },
@@ -35,9 +35,9 @@ export function formatRupiah(amount) {
 export const COVER_DATA = {
   eyebrow: 'EXECUTIVE PROPOSAL · YAMAHA DCX',
   titleMain: 'SEKAR AI',
-  titleAccent: 'Activation, Retail QR & Mobile Ambassador.',
+  titleAccent: 'Standard Event Kiosk, Retail QR & Ambassador.',
   subtitle:
-    'Menghadirkan asisten digital Yamaha langsung di tangan konsumen — dari Mobile Ambassador NFC, QR Code Tag toko mitra, hingga Kiosk 55" yang terhubung otomatis ke WhatsApp & CRM.',
+    'Ekosistem digital Yamaha dengan SEKAR sebagai pemeran utama di Kiosk 55" berteknologi CCTV & Machine Learning untuk counting, monitoring, dan tracking database event secara real-time.',
   ctaLabel: 'Mulai Presentasi',
 }
 
@@ -86,14 +86,14 @@ export const ACTIVATION_OVERVIEW_DATA = {
     {
       id: 'kiosk-55',
       code: '04',
-      badge: 'EVENT CENTERPIECE',
-      title: 'Touchscreen Kiosk 43"–55"',
-      location: 'Atrium Mall · Main Booth · Flagship Shop',
+      badge: 'STANDARD EVENT SETUP',
+      title: 'Kiosk 55" SEKAR + CCTV ML',
+      location: 'Atrium Mall · Main Booth · Flagship Event',
       description:
-        'Layar standing vertikal besar sejajar unit motor Yamaha — magnet visual utama untuk eksplorasi unit, simulasi kredit, hingga gamifikasi booth.',
-      impact: 'Menghentikan arus pengunjung mall & memicu antrean.',
+        'Standar event Yamaha ke depan: SEKAR hadir sebagai pemeran utama di layar 55" yang terintegrasi kamera CCTV & Machine Learning untuk counting, dwell time, dan tracking database.',
+      impact: 'Menyatukan pengalaman interaktif & analitik pengunjung event.',
       image: LIGHT_MEDIA.boothKiosk,
-      imageCaption: 'Booth Atrium Mall · Grand Filano, NMAX Turbo & Kiosk 55"',
+      imageCaption: 'Standard Event Booth · SEKAR Host, Filano, NMAX Turbo & CCTV ML',
     },
   ],
 }
@@ -128,27 +128,33 @@ export const QR_VIDEO_DATA = {
     'Ide Tambahan: Stiker QR pada nota servis & box serah terima unit baru untuk reminder servis otomatis dan referral.',
 }
 
-/* ---------------- SLIDE 5: VIDEO DEMO 03 — KIOSK 55" ---------------- */
+/* ---------------- SLIDE 5: STANDARD EVENT KIOSK 55" (SEKAR + CCTV ML) ---------------- */
 export const KIOSK_VIDEO_DATA = {
-  eyebrow: '05 · VIDEO DEMO 03',
-  title: 'Large Touchscreen',
-  accent: 'Kiosk 43"–55"',
-  subtitle: 'Pusat interaksi mandiri di samping Yamaha Grand Filano & NMAX Turbo — selesai 30 detik, simpan promo lewat QR.',
+  eyebrow: '05 · STANDARD EVENT SETUP',
+  title: 'Kiosk SEKAR 55"',
+  accent: '+ CCTV & ML Vision',
+  subtitle:
+    'Standar event Yamaha berikutnya: SEKAR sebagai pemeran utama di layar 55" dengan kamera CCTV & Machine Learning untuk monitoring, counting, dan tracking database event.',
   video: DEMO_VIDEOS.kiosk55,
   chapters: [
-    { code: '00:00', label: 'Attract Mode Atrium Mall', start: 0 },
-    { code: '00:04', label: 'Pilihan Gaya Berkendara', start: 3.6 },
-    { code: '00:07', label: 'Rekomendasi & QR WA', start: 7.4 },
+    { code: '00:00', label: 'Standard Event + CCTV ML', start: 0 },
+    { code: '00:04', label: 'SEKAR Pemeran Utama', start: 3.8 },
+    { code: '00:08', label: 'QR & Database Tracking', start: 7.6 },
   ],
 }
 
 /* ---------------- SLIDE 6: REAL-TIME DATA FLOW ---------------- */
 export const DATA_FLOW_DATA = {
-  eyebrow: '06 · EKOSISTEM REAL-TIME',
+  eyebrow: '06 · EKOSISTEM & ML ANALYTICS',
   title: 'Satu Mesin Data',
-  accent: 'Tiga Kanal Aktivasi',
+  accent: 'Empat Kanal Terpadu',
   subtitle:
-    'Setiap tap NFC, scan QR toko, dan sentuhan Kiosk 55" masuk seketika ke SEKAR Cloud menuju WhatsApp konsumen & CRM dealer.',
+    'NFC Ambassador, QR Tag, Kiosk SEKAR 55", serta CCTV & ML Counting bermuara ke satu database event & CRM dealer.',
+  analyticsSummary: [
+    { label: 'Footfall CCTV', value: '1.240' },
+    { label: 'Interaksi', value: '418' },
+    { label: 'Avg Dwell', value: '2m 14d' },
+  ],
   liveFeedItems: [
     {
       id: 'crm-1',
@@ -156,7 +162,7 @@ export const DATA_FLOW_DATA = {
       phone: '0812-****-8841',
       model: 'Yamaha NMAX Turbo',
       location: 'Atrium Mall Jakarta',
-      channel: 'Mobile Ambassador NFC',
+      channel: 'Kiosk SEKAR · CCTV #14',
       dealer: 'Yamaha Flagship Jakarta',
       voucher: 'E-Voucher Rp 500rb',
     },
@@ -198,7 +204,7 @@ export const INFRASTRUCTURE_DATA = {
   eyebrow: '07 · KEBUTUHAN SETUP',
   title: 'Infrastruktur',
   accent: '& Kit Aktivasi',
-  subtitle: 'Satu paket perangkat terpadu untuk menjalankan seluruh titik aktivasi dan 4 opsi event.',
+  subtitle: 'Satu paket perangkat terpadu untuk menjalankan seluruh titik aktivasi, CCTV ML, dan 4 opsi event.',
   cards: [
     {
       id: 'kit',
@@ -213,11 +219,11 @@ export const INFRASTRUCTURE_DATA = {
     {
       id: 'touchscreen',
       number: '02',
-      tag: 'EVENT CENTERPIECE',
-      title: 'Large Touchscreen Kiosk 43"–55"',
+      tag: 'STANDARD EVENT SETUP',
+      title: 'Kiosk SEKAR 55" + CCTV & ML Vision',
       description:
-        'Layar standing vertikal 4K kapasitif dengan rangka baja minimalis — siap berdiri sejajar Grand Filano & NMAX Turbo di mall maupun flagship showroom.',
-      specs: ['4K Multi-Touch 43"–55"', 'Standing Frame Minimalis', 'Plug & Play'],
+        'Layar vertikal interaktif dengan SEKAR sebagai pemeran utama, dipadukan kamera CCTV IP & Edge ML untuk counting pengunjung, dwell time, dan tracking database event.',
+      specs: ['SEKAR Main Host UI', 'CCTV + Edge ML Counting', 'Event Database Sync'],
       image: LIGHT_MEDIA.boothKiosk,
     },
     {
@@ -303,7 +309,7 @@ export const BUDGET_PROPOSAL = {
   title: 'Transparansi',
   accent: 'Investasi & Operasional',
   footnote:
-    '*Acuan riset pasar Indonesia (Des 2026): Laptop Rp 16–17 jt + opsi hardware & cloud minimalist untuk tahap pilot. Harga dapat berubah sesuai promo vendor.',
+    '*Acuan riset pasar Indonesia (Des 2026): Laptop Rp 16–17 jt + hardware & cloud minimalist pilot. Modul CCTV IP + Edge ML counting opsional (est. terpisah Rp 1–2,5 jt atau gunakan CCTV existing event).',
   capex: {
     label: 'ONE-TIME SETUP · CapEx',
     title: 'Investasi Awal',

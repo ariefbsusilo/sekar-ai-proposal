@@ -6,9 +6,9 @@ import { KIOSK_VIDEO_DATA } from '../data/proposalData'
 import { setupKioskExhibitionScene } from '../three/scenes/kioskExhibitionScene'
 
 const BOOTH_VIEWS = [
-  { code: 'CAM 01', label: 'Overview Island Booth' },
-  { code: 'CAM 02', label: 'Close-Up Layar Kiosk 55"' },
-  { code: 'CAM 03', label: 'Plinth Filano & NMAX Turbo' },
+  { code: 'CAM 01', label: 'Standard Event Booth Overview' },
+  { code: 'CAM 02', label: 'SEKAR Pemeran Utama · Layar 55"' },
+  { code: 'CAM 03', label: 'CCTV & ML Counting Zone' },
 ]
 
 export function Slide3TouchscreenPrototype() {
@@ -18,7 +18,7 @@ export function Slide3TouchscreenPrototype() {
   return (
     <section className="relative h-full w-full overflow-hidden bg-[#070A12] text-white px-6 sm:px-10 lg:px-14 pt-16 pb-16 flex flex-col justify-center">
       <div className="mx-auto w-full max-w-[1180px] grid grid-cols-1 lg:grid-cols-12 gap-7 items-center h-full max-h-[580px]">
-        {/* LEFT 8 COLS: INTERACTIVE 3D YAMAHA EXHIBITION BOOTH OR MP4 */}
+        {/* LEFT 8 COLS: INTERACTIVE 3D STANDARD EVENT BOOTH OR MP4 */}
         <div className="lg:col-span-8 order-2 lg:order-1 h-[420px] sm:h-[465px]">
           {mode === '3d' ? (
             <ThreeWebGPUStage
@@ -26,7 +26,7 @@ export function Slide3TouchscreenPrototype() {
               backgroundColor="#090D18"
               dark={true}
               activeParam={camIdx}
-              hintText="Drag 360° · Booth & Kiosk 55&quot; Interaktif"
+              hintText="Drag 360° · Kiosk SEKAR 55&quot; + Kamera CCTV ML"
             />
           ) : (
             <div className="h-full flex flex-col justify-center">
@@ -39,21 +39,32 @@ export function Slide3TouchscreenPrototype() {
           )}
         </div>
 
-        {/* RIGHT 4 COLS: CRISP STORY + CAMERA PRESETS + TOGGLE */}
-        <div className="lg:col-span-4 order-1 lg:order-2 flex flex-col gap-4">
+        {/* RIGHT 4 COLS: CRISP STORY + ML CAPABILITIES + CAMERA PRESETS */}
+        <div className="lg:col-span-4 order-1 lg:order-2 flex flex-col gap-3.5">
           <div>
             <div className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-[#60A5FA] mb-1.5">
-              05 · STUDIO 3D EXHIBITION BOOTH
+              {KIOSK_VIDEO_DATA.eyebrow}
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.35rem] font-bold tracking-[-0.03em] leading-[1.08] text-white">
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.3rem] font-bold tracking-[-0.03em] leading-[1.06] text-white">
               {KIOSK_VIDEO_DATA.title}{' '}
-              <span className="font-editorial font-normal text-[#60A5FA] text-[1.12em]">
+              <span className="block font-editorial font-normal text-[#60A5FA] text-[1.12em]">
                 {KIOSK_VIDEO_DATA.accent}
               </span>
             </h1>
-            <p className="mt-2.5 text-[14.5px] leading-[1.55] text-slate-300">
+            <p className="mt-2 text-[14px] leading-[1.52] text-slate-300">
               {KIOSK_VIDEO_DATA.subtitle}
             </p>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {['People Counting', 'Dwell Time', 'DB Event Sync'].map((tag) => (
+              <span
+                key={tag}
+                className="rounded-md bg-emerald-500/12 border border-emerald-400/30 px-2.5 py-1 font-mono text-[10.5px] font-medium text-emerald-300"
+              >
+                {tag}
+              </span>
+            ))}
           </div>
 
           <div className="inline-flex w-fit rounded-full bg-white/10 border border-white/15 p-1 backdrop-blur-md">
@@ -88,7 +99,7 @@ export function Slide3TouchscreenPrototype() {
                   onClick={() => setCamIdx(idx)}
                   className={`text-left rounded-xl px-4 py-2.5 border transition-all cursor-pointer ${
                     camIdx === idx
-                      ? 'bg-[#0044FF] border-[#0044FF] text-white'
+                      ? 'bg-[#0044FF] border-[#0044FF] text-white shadow-[0_10px_28px_-12px_rgba(0,68,255,0.85)]'
                       : 'bg-white/6 border-white/12 text-slate-200 hover:bg-white/12'
                   }`}
                 >

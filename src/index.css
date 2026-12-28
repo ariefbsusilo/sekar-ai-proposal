@@ -53,12 +53,14 @@
 
 .cinema-frame {
   box-shadow:
-    0 30px 70px -28px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(255, 255, 255, 0.12);
+    0 34px 80px -28px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .gallery-frame {
   box-shadow:
-    0 28px 64px -26px rgba(11, 15, 23, 0.24),
-    0 0 0 1px rgba(11, 15, 23, 0.08);
+    0 30px 70px -26px rgba(11, 15, 23, 0.2),
+    0 0 0 1px rgba(11, 15, 23, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }

@@ -30,106 +30,119 @@ export function getSlideTransition(slideId, direction) {
 
   switch (styleIndex) {
     case 0:
-      // Iris / Aperture Depth Reveal
+      // Cinema Lens Aperture + Depth Settle
       return {
         initial: {
           opacity: 0,
-          scale: forward ? 1.06 : 0.94,
-          clipPath: 'inset(4% 4% 4% 4% round 28px)',
+          scale: forward ? 1.07 : 0.93,
+          rotateX: forward ? 2.2 : -2.2,
+          clipPath: 'inset(3.5% 3.5% 3.5% 3.5% round 32px)',
         },
         animate: {
           opacity: 1,
           scale: 1,
+          rotateX: 0,
           clipPath: 'inset(0% 0% 0% 0% round 0px)',
-          transition: { duration: 0.72, ease: EXPO_EASE },
+          transition: { duration: 0.78, ease: EXPO_EASE },
         },
         exit: {
           opacity: 0,
-          scale: forward ? 0.95 : 1.04,
-          transition: { duration: 0.38, ease: CINE_EASE },
+          scale: forward ? 0.94 : 1.05,
+          rotateX: forward ? -1.8 : 1.8,
+          transition: { duration: 0.42, ease: CINE_EASE },
         },
       }
     case 1:
-      // Architectural Curtain Wipe (Left ↔ Right)
+      // Architectural Curtain Wipe + Subtle 3D Swing
       return {
         initial: {
-          opacity: 1,
+          opacity: 0.92,
           clipPath: forward ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)',
-          x: forward ? 36 : -36,
+          x: forward ? 44 : -44,
+          rotateY: forward ? -3 : 3,
         },
         animate: {
           opacity: 1,
           clipPath: 'inset(0% 0% 0% 0%)',
           x: 0,
-          transition: { duration: 0.68, ease: EXPO_EASE },
+          rotateY: 0,
+          transition: { duration: 0.74, ease: EXPO_EASE },
         },
         exit: {
           opacity: 0,
-          x: forward ? -48 : 48,
-          transition: { duration: 0.42, ease: CINE_EASE },
+          x: forward ? -56 : 56,
+          scale: 0.97,
+          transition: { duration: 0.44, ease: CINE_EASE },
         },
       }
     case 2:
-      // Vertical Cinema Shutter Rise
+      // Vertical Cinema Shutter + Slight Elevation Glide
       return {
         initial: {
-          opacity: 1,
+          opacity: 0.94,
           clipPath: forward ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)',
-          y: forward ? 28 : -28,
+          y: forward ? 36 : -36,
+          scale: 1.02,
         },
         animate: {
           opacity: 1,
           clipPath: 'inset(0% 0% 0% 0%)',
           y: 0,
-          transition: { duration: 0.68, ease: EXPO_EASE },
+          scale: 1,
+          transition: { duration: 0.74, ease: EXPO_EASE },
         },
         exit: {
           opacity: 0,
-          scale: 0.97,
-          y: forward ? -26 : 26,
-          transition: { duration: 0.38, ease: CINE_EASE },
+          scale: 0.96,
+          y: forward ? -34 : 34,
+          transition: { duration: 0.42, ease: CINE_EASE },
         },
       }
     case 3:
-      // Macro Scale-Up Crossfade
+      // Macro Anamorphic Scale-Up + Perspective Settle
       return {
         initial: {
           opacity: 0,
-          scale: 0.92,
-          y: forward ? 18 : -18,
+          scale: forward ? 0.9 : 1.08,
+          y: forward ? 24 : -24,
+          rotateX: forward ? -2.4 : 2.4,
         },
         animate: {
           opacity: 1,
           scale: 1,
           y: 0,
-          transition: { duration: 0.62, ease: EXPO_EASE },
+          rotateX: 0,
+          transition: { duration: 0.72, ease: EXPO_EASE },
         },
         exit: {
           opacity: 0,
-          scale: 1.05,
-          transition: { duration: 0.36, ease: CINE_EASE },
+          scale: forward ? 1.06 : 0.94,
+          transition: { duration: 0.4, ease: CINE_EASE },
         },
       }
     default:
-      // Diagonal Editorial Reveal
+      // Angled Editorial Film-Gate Reveal
       return {
         initial: {
-          opacity: 0.85,
+          opacity: 0.88,
           clipPath: forward
             ? 'polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)'
             : 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)',
-          y: forward ? -18 : 18,
+          y: forward ? -24 : 24,
+          scale: 1.03,
         },
         animate: {
           opacity: 1,
           clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
           y: 0,
-          transition: { duration: 0.65, ease: EXPO_EASE },
+          scale: 1,
+          transition: { duration: 0.72, ease: EXPO_EASE },
         },
         exit: {
           opacity: 0,
-          y: forward ? 24 : -24,
-          transition: { duration: 0.36, ease: CINE_EASE },
+          y: forward ? 28 : -28,
+          scale: 0.97,
+          transition: { duration: 0.4, ease: CINE_EASE },
         },
       }
   }

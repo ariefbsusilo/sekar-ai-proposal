@@ -97,34 +97,48 @@ export function Slide1Cover({ onStart }) {
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </button>
               <span className="font-mono text-xs text-slate-300 hidden sm:inline">
-                10 Slide · 3 Video Demo MP4
+                10 Slide · 3 Studio 3D &amp; Video MP4
               </span>
             </motion.div>
           </div>
 
-          {/* Right Crisp SEKAR Official Portrait Card */}
+          {/* Right Crisp SEKAR Official Portrait Card — Pemeran Utama */}
           <motion.div
-            initial={{ opacity: 0, y: 28, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.78, delay: 0.22, ease: EXPO_EASE }}
+            initial={{ opacity: 0, y: 34, scale: 0.92, rotateY: -6 }}
+            animate={{ opacity: 1, y: 0, scale: 1, rotateY: 0 }}
+            transition={{ duration: 0.95, delay: 0.2, ease: EXPO_EASE }}
+            style={{ transformPerspective: 1100 }}
             className="hidden lg:flex lg:col-span-4 justify-end"
           >
-            <div className="w-[260px] rounded-2xl overflow-hidden bg-white/10 border border-white/25 backdrop-blur-md p-2 cinema-frame">
-              <div className="aspect-[4/4.7] w-full overflow-hidden rounded-xl bg-[#0F1523]">
-                <img
+            <motion.div
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="w-[292px] rounded-[24px] overflow-hidden bg-white/[0.08] border border-white/25 backdrop-blur-xl p-2.5 cinema-frame"
+            >
+              <div className="relative aspect-[3/3.9] w-full overflow-hidden rounded-[18px] bg-[#0F1523]">
+                <motion.img
                   src={LIGHT_MEDIA.sekar}
-                  alt="SEKAR AI Yamaha Digital Ambassador"
+                  alt="SEKAR AI Yamaha Digital Ambassador & Pemeran Utama Kiosk"
+                  initial={{ scale: 1.07 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 1.4, ease: EXPO_EASE }}
                   className="h-full w-full object-cover object-top"
                 />
-              </div>
-              <div className="px-2 py-2.5 flex items-center justify-between">
-                <div>
-                  <div className="text-sm font-bold text-white">SEKAR</div>
-                  <div className="font-mono text-[11px] text-slate-300">Digital Ambassador</div>
+                <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#070A12]/80 border border-white/20 px-2.5 py-1 backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="font-mono text-[10px] font-medium tracking-[0.12em] text-slate-100 uppercase">
+                    Main Host · Kiosk 55&quot;
+                  </span>
                 </div>
-                <span className="h-2.5 w-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_10px_#38BDF8]" />
               </div>
-            </div>
+              <div className="px-2.5 py-3 flex items-center justify-between">
+                <div>
+                  <div className="text-[15px] font-bold tracking-tight text-white">SEKAR</div>
+                  <div className="font-mono text-[11px] text-[#93C5FD]">Pemeran Utama · Yamaha DCX</div>
+                </div>
+                <span className="h-2.5 w-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_12px_#38BDF8]" />
+              </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>
