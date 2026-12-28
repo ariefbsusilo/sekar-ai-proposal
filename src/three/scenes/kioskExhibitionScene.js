@@ -23,10 +23,10 @@ export async function setupKioskExhibitionScene({ scene, camera, controls }) {
   // Seamless infinite Blender dark studio fog fade
   scene.fog = new THREE.Fog('#090D18', 9.5, 21)
 
-  camera.position.set(1.2, 2.55, 8.2)
-  controls.target.set(0.05, 1.32, -0.15)
+  camera.position.set(1.55, 2.75, 9.2)
+  controls.target.set(0.22, 1.56, -0.05)
   controls.minDistance = 2.8
-  controls.maxDistance = 12.5
+  controls.maxDistance = 13.5
 
   // Balanced low-key Blender studio lighting (no white blowout!)
   const hemi = new THREE.HemisphereLight('#DCE6FA', '#111622', 0.42)
@@ -639,12 +639,12 @@ export async function setupKioskExhibitionScene({ scene, camera, controls }) {
   kioskGroup.add(kScreen)
 
   const presets = [
-    // CAM 01: Standard Event Booth Overview (WALL + PLINTHS + KIOSK SEKAR + CCTV)
-    { pos: new THREE.Vector3(1.45, 2.7, 8.65), tgt: new THREE.Vector3(0.25, 1.48, -0.1) },
-    // CAM 02: SEKAR Main Host Close-Up on 55" Kiosk + Top CCTV
-    { pos: new THREE.Vector3(1.4, 2.02, 4.35), tgt: new THREE.Vector3(2.62, 1.82, 0.62) },
-    // CAM 03: CCTV AI Vision Camera & Floor ML Counting Zone
-    { pos: new THREE.Vector3(0.35, 3.65, 5.55), tgt: new THREE.Vector3(1.65, 1.78, 0.72) },
+    // CAM 01: Standard Event Booth Overview (WALL + PLINTHS + KIOSK SEKAR + CCTV + CONE)
+    { pos: new THREE.Vector3(1.55, 2.75, 9.2), tgt: new THREE.Vector3(0.22, 1.56, -0.05) },
+    // CAM 02: SEKAR Main Host Close-Up on 55" Kiosk + Complete Top CCTV Camera
+    { pos: new THREE.Vector3(1.28, 2.38, 5.45), tgt: new THREE.Vector3(2.62, 2.02, 0.62) },
+    // CAM 03: CCTV AI Vision Camera, Forward Cone & Floor ML Counting Zone
+    { pos: new THREE.Vector3(0.15, 3.85, 6.85), tgt: new THREE.Vector3(1.55, 1.95, 0.72) },
   ]
   let activePreset = presets[0]
   let lerping = false
@@ -671,14 +671,14 @@ export async function setupKioskExhibitionScene({ scene, camera, controls }) {
       }
     }
 
-    // Gentle pulse on CCTV live LED, subtle FOV cone & ML floor counting rings
+    // Gentle pulse on CCTV live LED, subtle forward FOV cone & crisp ML floor counting rings
     const ledPulse = 0.55 + 0.45 * Math.sin(elapsed * 4.2)
     statusLedMat.color.setHex(ledPulse > 0.35 ? 0x10b981 : 0x047857)
-    fovConeMat.opacity = 0.055 + 0.032 * Math.sin(elapsed * 1.9)
+    fovConeMat.opacity = 0.08 + 0.038 * Math.sin(elapsed * 1.9)
     trackingRings.forEach((r) => {
       const wave = 0.92 + 0.14 * Math.sin(elapsed * 2.2 + r.phase)
       r.outer.scale.setScalar(r.baseScale * wave)
-      r.outerMat.opacity = 0.25 + 0.22 * (1 - Math.abs(Math.sin(elapsed * 1.1 + r.phase)))
+      r.outerMat.opacity = 0.52 + 0.28 * (1 - Math.abs(Math.sin(elapsed * 1.1 + r.phase)))
     })
 
     const mode = Math.floor(elapsed / 3.8) % 3
